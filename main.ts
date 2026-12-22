@@ -92,4 +92,5 @@ const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih
 let dir=process.env.OUTPUT_DIR||'/output';
 try{fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png);}
 catch(e){dir=path.join(process.cwd(),'output');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'entry.png'),png);}
+if(png.length>1024*1024)throw new Error('PNG over 1 MiB');
 console.log('wrote',path.join(dir,'entry.png'),png.length,'bytes',W+'x'+H);
